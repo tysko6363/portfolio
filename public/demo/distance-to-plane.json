@@ -1,0 +1,2212 @@
+{
+  "id": "distance-to-plane",
+  "statement": "Знайдіть середину M відрізка A(0,0,2)–B(6,4,8), опустіть з M перпендикуляр на площину z=1 і знайдіть його довжину.",
+  "plan": {
+    "scheme": "first-angle",
+    "nodes": [
+      {
+        "id": "L",
+        "op": "distance",
+        "args": [
+          "M",
+          "H"
+        ],
+        "values": []
+      },
+      {
+        "id": "MH",
+        "op": "segment",
+        "args": [
+          "M",
+          "H"
+        ],
+        "values": []
+      },
+      {
+        "id": "H",
+        "op": "foot_plane",
+        "args": [
+          "M",
+          "S"
+        ],
+        "values": []
+      },
+      {
+        "id": "M",
+        "op": "midpoint",
+        "args": [
+          "A",
+          "B"
+        ],
+        "values": []
+      },
+      {
+        "id": "A",
+        "op": "point",
+        "args": [],
+        "values": [
+          "0",
+          "0",
+          "2"
+        ]
+      },
+      {
+        "id": "B",
+        "op": "point",
+        "args": [],
+        "values": [
+          "6",
+          "4",
+          "8"
+        ]
+      },
+      {
+        "id": "O",
+        "op": "point",
+        "args": [],
+        "values": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      {
+        "id": "N",
+        "op": "vector",
+        "args": [],
+        "values": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      {
+        "id": "V",
+        "op": "vector",
+        "args": [],
+        "values": [
+          "1",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "id": "S",
+        "op": "plane_normal",
+        "args": [
+          "O",
+          "N"
+        ],
+        "values": []
+      }
+    ],
+    "outputs": [
+      "H",
+      "MH",
+      "L"
+    ],
+    "constraints": [
+      {
+        "kind": "on",
+        "args": [
+          "H",
+          "S"
+        ]
+      },
+      {
+        "kind": "perpendicular",
+        "args": [
+          "MH",
+          "V"
+        ]
+      }
+    ]
+  },
+  "result": {
+    "outputs": {
+      "H": {
+        "kind": "point",
+        "exact": [
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "MH": {
+        "kind": "segment",
+        "exact": [
+          [
+            "3",
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "2",
+            "1"
+          ]
+        ]
+      },
+      "L": {
+        "kind": "length",
+        "exact": "4"
+      }
+    },
+    "checks": [
+      {
+        "kind": "on",
+        "args": [
+          "H",
+          "S"
+        ]
+      },
+      {
+        "kind": "perpendicular",
+        "args": [
+          "MH",
+          "V"
+        ]
+      }
+    ],
+    "order": [
+      "A",
+      "B",
+      "M",
+      "O",
+      "N",
+      "S",
+      "H",
+      "L",
+      "MH",
+      "V"
+    ],
+    "scene": {
+      "scheme": "first-angle",
+      "unit": "mm",
+      "task": {
+        "kind": "construction"
+      },
+      "result": {
+        "kind": "construction",
+        "points": []
+      },
+      "steps": [
+        {
+          "title": "A · point",
+          "guides": false,
+          "explanation": "Відкладіть задані компоненти по осях від початку координат.",
+          "paper": {
+            "tools": "Лінійка, креслярський косинець, твердий олівець",
+            "instructions": [
+              "Відкладіть задані компоненти по осях від початку координат."
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                }
+              ],
+              "strokes": []
+            },
+            {
+              "id": "top",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "strokes": []
+            },
+            {
+              "id": "right",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                }
+              ],
+              "strokes": []
+            }
+          ],
+          "operation": {
+            "id": "A",
+            "op": "point",
+            "depends_on": []
+          }
+        },
+        {
+          "title": "B · point",
+          "guides": true,
+          "explanation": "Відкладіть задані компоненти по осях від початку координат.",
+          "paper": {
+            "tools": "Лінійка, креслярський косинець, твердий олівець",
+            "instructions": [
+              "Відкладіть задані компоненти по осях від початку координат."
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": -8.0
+                  }
+                }
+              ],
+              "strokes": []
+            },
+            {
+              "id": "top",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": 4.0
+                  }
+                }
+              ],
+              "strokes": []
+            },
+            {
+              "id": "right",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -4.0,
+                    "y": -8.0
+                  }
+                }
+              ],
+              "strokes": []
+            }
+          ],
+          "operation": {
+            "id": "B",
+            "op": "point",
+            "depends_on": []
+          }
+        },
+        {
+          "title": "M · midpoint",
+          "guides": true,
+          "explanation": "Відкладіть половину довжини між заданими кінцями. Відношення 1:1 зберігається у кожному вигляді, де кінці різні.",
+          "paper": {
+            "tools": "Лінійка, креслярський косинець, твердий олівець",
+            "instructions": [
+              "Відкладіть половину довжини між заданими кінцями. Відношення 1:1 зберігається у кожному вигляді, де кінці різні.",
+              "Використайте вже побудовані об’єкти: A, B."
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": -5.0
+                  }
+                }
+              ],
+              "strokes": []
+            },
+            {
+              "id": "top",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": 4.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                }
+              ],
+              "strokes": []
+            },
+            {
+              "id": "right",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -4.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -2.0,
+                    "y": -5.0
+                  }
+                }
+              ],
+              "strokes": []
+            }
+          ],
+          "operation": {
+            "id": "M",
+            "op": "midpoint",
+            "depends_on": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "title": "O · point",
+          "guides": true,
+          "explanation": "Відкладіть задані компоненти по осях від початку координат.",
+          "paper": {
+            "tools": "Лінійка, креслярський косинець, твердий олівець",
+            "instructions": [
+              "Відкладіть задані компоненти по осях від початку координат."
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": []
+            },
+            {
+              "id": "top",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": 4.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "strokes": []
+            },
+            {
+              "id": "right",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -4.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -2.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": []
+            }
+          ],
+          "operation": {
+            "id": "O",
+            "op": "point",
+            "depends_on": []
+          }
+        },
+        {
+          "title": "N · vector",
+          "guides": true,
+          "explanation": "Відкладіть задані компоненти по осях від початку координат.",
+          "paper": {
+            "tools": "Лінійка, креслярський косинець, твердий олівець",
+            "instructions": [
+              "Відкладіть задані компоненти по осях від початку координат."
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": []
+            },
+            {
+              "id": "top",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": 4.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "strokes": []
+            },
+            {
+              "id": "right",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -4.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -2.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": []
+            }
+          ],
+          "operation": {
+            "id": "N",
+            "op": "vector",
+            "depends_on": []
+          }
+        },
+        {
+          "title": "S · plane_normal",
+          "guides": true,
+          "explanation": "Площина проходить через задану точку перпендикулярно до нормалі.",
+          "paper": {
+            "tools": "Лінійка, креслярський косинець, твердий олівець",
+            "instructions": [
+              "Площина проходить через задану точку перпендикулярно до нормалі.",
+              "Використайте вже побудовані об’єкти: O, N."
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "top",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": 4.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": -10.0,
+                      "y": -10.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -10.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -4.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -2.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "operation": {
+            "id": "S",
+            "op": "plane_normal",
+            "depends_on": [
+              "O",
+              "N"
+            ]
+          }
+        },
+        {
+          "title": "H · foot_plane",
+          "guides": true,
+          "explanation": "Від точки проведіть пряму в напрямку нормалі. Її перетин із площиною є основою перпендикуляра.",
+          "paper": {
+            "tools": "Лінійка, креслярський косинець, твердий олівець",
+            "instructions": [
+              "Від точки проведіть пряму в напрямку нормалі. Її перетин із площиною є основою перпендикуляра.",
+              "Використайте вже побудовані об’єкти: M, S."
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -3.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": -1.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "top",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": 4.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": -10.0,
+                      "y": -10.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -10.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -4.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -2.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -2.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -2.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -2.0,
+                      "y": -1.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "operation": {
+            "id": "H",
+            "op": "foot_plane",
+            "depends_on": [
+              "M",
+              "S"
+            ]
+          }
+        },
+        {
+          "title": "L · distance",
+          "guides": true,
+          "explanation": "Обчисліть натуральну величину за трьома різницями координат. Довжина на одному вигляді може бути меншою. Вимірюваний відрізок: M–H. Результат: 4 мм.",
+          "paper": {
+            "tools": "Лінійка, креслярський косинець, твердий олівець",
+            "instructions": [
+              "Обчисліть натуральну величину за трьома різницями координат. Довжина на одному вигляді може бути меншою. Вимірюваний відрізок: M–H. Результат: 4 мм.",
+              "Використайте вже побудовані об’єкти: M, H."
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -3.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": -1.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "top",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": 4.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": -10.0,
+                      "y": -10.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -10.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -4.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -2.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -2.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -2.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -2.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -2.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -2.0,
+                      "y": -1.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "operation": {
+            "id": "L",
+            "op": "distance",
+            "depends_on": [
+              "M",
+              "H"
+            ]
+          }
+        },
+        {
+          "title": "MH · segment",
+          "guides": true,
+          "explanation": "Сполучіть однойменні проєкції двох кінців лінійкою.",
+          "paper": {
+            "tools": "Лінійка, креслярський косинець, твердий олівець",
+            "instructions": [
+              "Сполучіть однойменні проєкції двох кінців лінійкою.",
+              "Використайте вже побудовані об’єкти: M, H."
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -3.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": -1.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "top",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": 4.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": -10.0,
+                      "y": -10.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -10.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -4.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -2.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -2.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -2.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -2.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -2.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -2.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -2.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -2.0,
+                      "y": -1.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "operation": {
+            "id": "MH",
+            "op": "segment",
+            "depends_on": [
+              "M",
+              "H"
+            ]
+          }
+        },
+        {
+          "title": "V · vector",
+          "guides": true,
+          "explanation": "Відкладіть задані компоненти по осях від початку координат.",
+          "paper": {
+            "tools": "Лінійка, креслярський косинець, твердий олівець",
+            "instructions": [
+              "Відкладіть задані компоненти по осях від початку координат."
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -3.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": -1.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "top",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -6.0,
+                    "y": 4.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -3.0,
+                    "y": 2.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": -10.0,
+                      "y": -10.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": 10.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -10.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    },
+                    {
+                      "x": -3.0,
+                      "y": 2.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "marks": [
+                {
+                  "label": "A",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -2.0
+                  }
+                },
+                {
+                  "label": "B",
+                  "role": "given",
+                  "at": {
+                    "x": -4.0,
+                    "y": -8.0
+                  }
+                },
+                {
+                  "label": "M",
+                  "role": "given",
+                  "at": {
+                    "x": -2.0,
+                    "y": -5.0
+                  }
+                },
+                {
+                  "label": "O",
+                  "role": "given",
+                  "at": {
+                    "x": 0.0,
+                    "y": -1.0
+                  }
+                },
+                {
+                  "label": "H",
+                  "role": "result",
+                  "at": {
+                    "x": -2.0,
+                    "y": -1.0
+                  }
+                }
+              ],
+              "strokes": [
+                {
+                  "role": "plane",
+                  "closed": true,
+                  "points": [
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": -10.0,
+                      "y": -1.0
+                    },
+                    {
+                      "x": 10.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "construction",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -2.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -2.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -2.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -2.0,
+                      "y": -1.0
+                    }
+                  ]
+                },
+                {
+                  "role": "result",
+                  "closed": false,
+                  "points": [
+                    {
+                      "x": -2.0,
+                      "y": -5.0
+                    },
+                    {
+                      "x": -2.0,
+                      "y": -1.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "operation": {
+            "id": "V",
+            "op": "vector",
+            "depends_on": []
+          }
+        }
+      ]
+    }
+  }
+}

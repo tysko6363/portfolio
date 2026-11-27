@@ -1,0 +1,85 @@
+{
+  "engine": "Engineering Graphics AI Tutor",
+  "mode": "precomputed-deterministic",
+  "generated": "2026-11-26",
+  "source": "backend/app/construction.py + construction_examples.py",
+  "cases": [
+    {
+      "id": "distance-to-plane",
+      "sha256": "fae09748f637884cf064b5273ef1560b11539a738d6c45829bae8522a9ec3ba5",
+      "steps": 10,
+      "checks": [
+        {
+          "kind": "on",
+          "args": [
+            "H",
+            "S"
+          ]
+        },
+        {
+          "kind": "perpendicular",
+          "args": [
+            "MH",
+            "V"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-planes",
+      "sha256": "883df25cf6f9b7835996fdd88d5b681660176382177574d73a2ba83a5decf24b",
+      "steps": 9,
+      "checks": [
+        {
+          "kind": "on",
+          "args": [
+            "H",
+            "S"
+          ]
+        },
+        {
+          "kind": "on",
+          "args": [
+            "H",
+            "T"
+          ]
+        },
+        {
+          "kind": "perpendicular",
+          "args": [
+            "AH",
+            "AB"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sphere-section-chord",
+      "sha256": "7b51e2f3eb7c0629e1cd618b259a17bd80fa10d2155f7451a6e283edb26ce9ea",
+      "steps": 15,
+      "checks": [
+        {
+          "kind": "on",
+          "args": [
+            "A",
+            "S"
+          ]
+        },
+        {
+          "kind": "on",
+          "args": [
+            "B",
+            "P"
+          ]
+        },
+        {
+          "kind": "on",
+          "args": [
+            "A",
+            "C"
+          ]
+        }
+      ]
+    }
+  ]
+}
